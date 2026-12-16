@@ -15,5 +15,10 @@ urlpatterns = [
 #http://127.0.0.1:8000/api/books/1/  PUT    - Update a specific book by ID 1              200
 #http://127.0.0.1:8000/api/books/1/  DELETE - Delete a specific book by ID 1              204
 #http://127.0.0.1:8000/api/books/1/  PATCH  - Partially update a specific book by ID 1      200
+
+#http://127.0.0.1:8000/api/accounts/register/   POST   data (username, password, email)
+#http://127.0.0.1:8000/api/accounts/login/      POST   data (username, password) --> refresh, access
+#http://127.0.0.1:8000/api/accounts/me/         GET   Authorization - Bearer access_token  --> user data
+#http://127.0.0.1:8000/api/accounts/logout/     POST   Authorization - Bearer access_token data (refresh)
 # ...
 
