@@ -9,7 +9,7 @@ class BookSerializer(serializers.ModelSerializer):
         fields = '__all__'
         
         
-class userRegisterSerializer(serializers.ModelSerializer):
+class UserRegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
 
     class Meta:
@@ -24,7 +24,7 @@ class userRegisterSerializer(serializers.ModelSerializer):
         )
         return user
     
-class loginSerializer(serializers.Serializer):
+class LoginSerializer(serializers.Serializer):
     username = serializers.CharField()
     password = serializers.CharField(write_only=True)
 
