@@ -4,7 +4,7 @@ from rest_framework import status
 from rest_framework.viewsets import ModelViewSet, ViewSet
 from rest_framework.decorators import action
 from rest_framework_simplejwt.tokens import RefreshToken
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated,AllowAny,IsAuthenticatedOrReadOnly,IsAdminUser
 from .serializers import BookSerializer,UserRegisterSerializer,LoginSerializer
 from .models import Book
 
@@ -21,6 +21,7 @@ def generate_token(user):
 class BookViewSet(ModelViewSet):
     queryset = Book.objects.all()
     serializer_class = BookSerializer
+    
 
 class UserViewSet(ViewSet):
     @action(methods=['post'], detail=False)
@@ -67,4 +68,23 @@ def logout(self, request):
     token = RefreshToken(refresh)
     token.blacklist()
     return Response({'message': 'Logged out successfully'})
+
+class PermissionDemoViewSet(ViewSet):
+    @action(methods=['get'], detail=False, permission_classes=[AllowAny])
+    def open_route(self, request):
+        return Response({'message': 'Accessible to all.'})
+
+    @action(methods=['get'], detail=False, permission_classes=[IsAuthenticated])
+    def only_logged_in(self, request):
+        return Response({'message': 'This is an endpoint which is accessible only to logged in user.'})
+
+    @action(methods=['get', 'post'], detail=False, permission_classes=[IsAuthenticatedOrReadOnly])
+    def read_or_write(self, request):
+        if request.method == 'GET':
+            return Response({'message': 'Accessible to all.'})
+        return Response({'message': 'This is an endpoint which is accessible only to logged in user.'})
+
+    @action(methods=['get'], detail=False, permission_classes=[IsAdminUser])
+    def only_admin(self, request):
+        return Response({'message': 'This is an endpoint which is accessible only to admin in user.'})
 
